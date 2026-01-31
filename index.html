@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Jan Lönnqvist / Talent Marketing Specialist / H&M Group</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --red: #CC071E;
+            --red-soft: rgba(204, 7, 30, 0.05);
+            --black: #111;
+            --white: #fff;
+            --bg: #fafafa;
+            --gray-50: #f5f5f5;
+            --gray-100: #efefef;
+            --gray-200: #e0e0e0;
+            --gray-300: #ccc;
+            --gray-500: #888;
+            --gray-700: #555;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--white);
+            color: var(--black);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* ====== PROMO BAR ====== */
+        .promo-bar {
+            background: var(--red);
+            color: var(--white);
+            overflow: hidden;
+            padding: 9px 0;
+        }
+
+        .promo-scroll {
+            display: inline-flex;
+            white-space: nowrap;
+            animation: promoScroll 18s linear infinite;
+        }
+
+        .promo-scroll span {
+            font-size: 0.58rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 0 40px;
+        }
+
+        @keyframes promoScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ====== NAV ====== */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--white);
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 40px;
+        }
+
+        nav .logo {
+            font-size: 1.2rem;
+            font-weight: 900;
+            font-style: italic;
+            letter-spacing: 0.01em;
+        }
+
+        nav .logo .ampersand { color: var(--red); }
+
+        nav .nav-center {
+            display: flex;
+            gap: 24px;
+        }
+
+        nav .nav-center a {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--black);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            transition: color 0.2s;
+        }
+
+        nav .nav-center a:hover { color: var(--red); }
+
+        nav .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 0.7rem;
+            color: var(--gray-500);
+            letter-spacing: 0.04em;
+        }
+
+        nav .bag-count {
+            background: var(--red);
+            color: var(--white);
+            font-size: 0.55rem;
+            font-weight: 700;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ====== HERO BANNER ====== */
+        .hero-banner {
+            position: relative;
+            min-height: 85vh;
+            background: var(--black);
+            color: var(--white);
+            display: flex;
+            align-items: flex-end;
+            padding: 60px;
+            overflow: hidden;
+        }
+
+        .hero-bg-type {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: clamp(15rem, 25vw, 28rem);
+            font-weight: 900;
+            font-style: italic;
+            color: rgba(255,255,255,0.03);
+            white-space: nowrap;
+            letter-spacing: -0.04em;
+            line-height: 0.8;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: var(--red);
+            color: var(--white);
+            font-size: 0.55rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.4rem, 5vw, 4rem);
+            font-weight: 300;
+            line-height: 1.12;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-content h1 strong { font-weight: 900; font-style: italic; }
+
+        .hero-body {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            font-weight: 300;
+            line-height: 1.75;
+            color: rgba(255,255,255,0.55);
+            max-width: 480px;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            margin-top: 28px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--white);
+            border: 1.5px solid var(--white);
+            padding: 12px 28px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .hero-cta:hover {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        /* ====== SHOP HEADER ====== */
+        .shop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 40px 40px 20px;
+        }
+
+        .shop-header h2 {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .shop-header .filter {
+            font-size: 0.6rem;
+            color: var(--gray-500);
+            letter-spacing: 0.06em;
+        }
+
+        /* ====== PRODUCT GRID ====== */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--gray-200);
+        }
+
+        .product-card {
+            background: var(--white);
+            cursor: default;
+            transition: background 0.2s;
+        }
+
+        .product-card:hover { background: var(--gray-50); }
+
+        .product-img {
+            aspect-ratio: 3/4;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-img .img-text {
+            font-size: clamp(1.2rem, 2.5vw, 2.2rem);
+            font-weight: 900;
+            font-style: italic;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            line-height: 0.95;
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.4s, color 0.3s;
+        }
+
+        .product-card:hover .img-text { transform: scale(1.04); }
+
+        /* Image backgrounds */
+        .img-black { background: var(--black); }
+        .img-black .img-text { color: rgba(255,255,255,0.12); }
+        .product-card:hover .img-black .img-text { color: rgba(255,255,255,0.5); }
+
+        .img-light { background: var(--gray-100); }
+        .img-light .img-text { color: var(--gray-300); }
+        .product-card:hover .img-light .img-text { color: var(--black); }
+
+        .img-red { background: var(--red); }
+        .img-red .img-text { color: rgba(255,255,255,0.25); }
+        .product-card:hover .img-red .img-text { color: var(--white); }
+
+        .img-stripe {
+            background: repeating-linear-gradient(0deg, var(--gray-50), var(--gray-50) 6px, var(--gray-200) 6px, var(--gray-200) 7px);
+        }
+        .img-stripe .img-text { color: var(--gray-300); }
+        .product-card:hover .img-stripe .img-text { color: var(--black); }
+
+        .img-dots {
+            background-image: radial-gradient(circle, var(--gray-300) 1px, transparent 1px);
+            background-size: 14px 14px;
+            background-color: var(--gray-50);
+        }
+        .img-dots .img-text { color: var(--gray-300); }
+        .product-card:hover .img-dots .img-text { color: var(--black); }
+
+        .img-diag {
+            background: linear-gradient(135deg, var(--gray-50) 45%, var(--gray-200) 45%, var(--gray-200) 47%, var(--gray-50) 47%);
+        }
+        .img-diag .img-text { color: var(--gray-300); }
+        .product-card:hover .img-diag .img-text { color: var(--black); }
+
+        .img-half {
+            background: linear-gradient(to right, var(--black) 50%, var(--gray-100) 50%);
+        }
+        .img-half .img-text { color: var(--gray-500); mix-blend-mode: difference; }
+
+        .img-gradient {
+            background: linear-gradient(180deg, var(--gray-200), var(--gray-50));
+        }
+        .img-gradient .img-text { color: var(--gray-300); }
+        .product-card:hover .img-gradient .img-text { color: var(--black); }
+
+        .product-info {
+            padding: 14px 16px 24px;
+        }
+
+        .product-name {
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .product-desc {
+            font-size: 0.68rem;
+            color: var(--gray-500);
+            line-height: 1.5;
+            margin-top: 4px;
+        }
+
+        .product-price {
+            margin-top: 8px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .product-price .sale {
+            color: var(--red);
+            margin-left: 6px;
+        }
+
+        /* ====== 2-COL GRID ====== */
+        .product-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background: var(--gray-200);
+        }
+
+        .product-grid-2 .product-img { aspect-ratio: 16/10; }
+        .product-grid-2 .product-info { padding: 18px 24px 32px; }
+        .product-grid-2 .product-name { font-size: 0.85rem; }
+        .product-grid-2 .product-desc { font-size: 0.75rem; line-height: 1.6; margin-top: 6px; }
+
+        /* ====== EDITORIAL BANNER ====== */
+        .editorial {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--gray-200);
+            gap: 1px;
+        }
+
+        .editorial-visual {
+            background: var(--black);
+            padding: 56px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .editorial-visual .ev-stat {
+            font-size: clamp(4rem, 8vw, 6rem);
+            font-weight: 900;
+            font-style: italic;
+            color: var(--red);
+            line-height: 0.9;
+        }
+
+        .editorial-visual .ev-label {
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+            margin-top: 12px;
+        }
+
+        .editorial-text {
+            background: var(--white);
+            padding: 56px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .editorial-text .et-tag {
+            font-size: 0.55rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--red);
+            margin-bottom: 16px;
+        }
+
+        .editorial-text h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 14px;
+        }
+
+        .editorial-text p {
+            font-size: 0.88rem;
+            font-weight: 300;
+            line-height: 1.75;
+            color: var(--gray-700);
+        }
+
+        .editorial-text p strong {
+            color: var(--black);
+            font-weight: 600;
+        }
+
+        .editorial-text .case-link {
+            display: inline-block;
+            margin-top: 16px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--black);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            transition: color 0.2s;
+        }
+
+        .editorial-text .case-link:hover { color: var(--red); }
+
+        /* ====== TOOLS BAR ====== */
+        .tools-bar {
+            padding: 36px 40px;
+            border-top: 1px solid var(--gray-200);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .tools-bar h3 {
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gray-500);
+            margin-bottom: 16px;
+        }
+
+        .tools-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .tool-tag {
+            font-size: 0.58rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 7px 14px;
+            border: 1px solid var(--gray-200);
+            color: var(--gray-700);
+            transition: all 0.2s;
+        }
+
+        .tool-tag:hover {
+            background: var(--black);
+            color: var(--white);
+            border-color: var(--black);
+        }
+
+        .tool-tag.hl {
+            background: var(--red);
+            color: var(--white);
+            border-color: var(--red);
+        }
+
+        .tool-tag.hl:hover {
+            background: var(--black);
+            border-color: var(--black);
+        }
+
+        /* ====== FOOTER CTA ====== */
+        .footer-cta {
+            padding: 72px 40px;
+            text-align: center;
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .footer-cta h2 {
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+            font-weight: 900;
+            font-style: italic;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+
+        .footer-cta .sub {
+            font-size: 0.65rem;
+            color: rgba(255,255,255,0.4);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .cta-buttons a {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 13px 30px;
+            border: 1.5px solid var(--white);
+            color: var(--white);
+            transition: all 0.3s;
+        }
+
+        .cta-buttons a:hover {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .cta-buttons a.filled {
+            background: var(--red);
+            border-color: var(--red);
+        }
+
+        .cta-buttons a.filled:hover {
+            background: var(--white);
+            color: var(--red);
+            border-color: var(--white);
+        }
+
+        /* ====== COLOPHON ====== */
+        .colophon {
+            padding: 20px 40px;
+            text-align: center;
+            font-size: 0.55rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gray-500);
+            background: var(--white);
+        }
+
+        /* ====== RESPONSIVE ====== */
+        @media (max-width: 900px) {
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .product-grid-2 { grid-template-columns: 1fr; }
+            .editorial { grid-template-columns: 1fr; }
+            .hero-banner { min-height: 70vh; padding: 40px 24px; }
+            nav { padding: 12px 20px; }
+            nav .nav-center { display: none; }
+            .shop-header { padding: 32px 20px 16px; }
+            .cta-buttons { flex-direction: column; align-items: center; }
+            .cta-buttons a { width: 100%; max-width: 240px; text-align: center; }
+        }
+
+        /* ====== REVEAL ====== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<!-- PROMO BAR -->
+<div class="promo-bar">
+    <div class="promo-scroll">
+        <span>New arrival / Jan Lönnqvist / Talent Marketing Specialist &bull; Free shipping to Stockholm &bull; 10+ years experience &bull;</span>
+        <span>New arrival / Jan Lönnqvist / Talent Marketing Specialist &bull; Free shipping to Stockholm &bull; 10+ years experience &bull;</span>
+    </div>
+</div>
+
+<!-- NAV -->
+<nav>
+    <div class="logo">J<span class="ampersand">&</span>L</div>
+    <div class="nav-center">
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#dhl">DHL Case</a>
+        <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-right">
+        <span>Search</span>
+        <div class="bag-count">1</div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-banner">
+    <div class="hero-bg-type">H&M</div>
+    <div class="hero-content">
+        <div class="hero-tag">New Season / Application</div>
+        <h1><strong>Jan Lönnqvist.</strong> Talent marketing that speaks to fashion-minded, culture-aware audiences.</h1>
+        <p class="hero-body">10+ years turning brand direction into campaigns that attract and convert. Led the DHL recruitment campaign that delivered 20% of targeted leads in month one. Currently managing brand design across 40 countries at GLS Group.</p>
+        <a href="#skills" class="hero-cta">Shop the collection</a>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<div class="shop-header" id="skills">
+    <h2>Shop Skills</h2>
+    <div class="filter">8 items / Sort by: relevance</div>
+</div>
+
+<div class="product-grid">
+    <div class="product-card reveal">
+        <div class="product-img img-red">
+            <div class="img-text">Content<br>Strategy</div>
+        </div>
+        <div class="product-info">
+            <div class="product-name">Content Strategy & Messaging</div>
+            <div class="product-desc">Translate brand direction and EVP into scalable content frameworks across channels and markets.</div>
+            <div class="product-price">Core <span class="sale">/ H&M Match</span></div>
+        </div>
+    </div>
+
+    <div class="product-card reveal">
+        <div class="product-img img-black">
+            <div class="img-text">Recruit<br>Market</div>
+        </div>
+        <div class="product-info">
+            <div class="product-name">Recruitment Marketing</div>
+            <div class="product-desc">Job ads, campaign pages, CRM journeys, headlines and hooks for talent audiences. Proven by the DHL case.</div>
+            <div class="product-price">Core <span class="sale">/ H&M Match</span></div>
+        </div>
+    </div>
+
+    <div class="product-card reveal">
+        <div class="product-img img-stripe">
+            <div class="img-text">Multi<br>Channel</div>
+        </div>
+        <div class="product-info">
+            <div class="product-name">Channel-Adapted Content</div>
+            <div class="product-desc">Instagram, LinkedIn, TikTok, Indeed, search, print, OOH. Native content for every platform.</div>
+            <div class="product-price">Core <span class="sale">/ H&M Match</span></div>
+        </div>
+    </div>
+
+    <div class="product-card reveal">
+        <div class="product-img img-light">
+            <div class="img-text">Brand<br>Systems</div>
+        </div>
+        <div class="product-info">
+            <div class="product-name">Global Enablement</div>
+            <div class="product-desc">Toolkits, templates, copy libraries. Scalable content for seasonal hiring, campaigns, and priority talent groups.</div>
+            <div class="product-price">Core <span class="sale">/ H&M Match</span></div>
+        </div>
+    </div>
+
+    <div class="product-card reveal">
+        <div class="product-img img-dots">
+            <div class="img-text">Art<br>Dir.</div>
+        </div>
+        <div class="product-info">
+            <div class="product-name">Art Direction</div>
+            <div class="product-desc">Creative direction across campaigns, photo shoots, video briefs, and brand touchpoints.</div>
+            <div class="product-price">10+ Years</div>
+        </div>
+    </div>
+
+    <div class="product-card reveal">
+        <div class="product-img img-diag">
+            <div class="img-text">Fashion<br>Culture</div>
+        </div>
+        <div class="product-info">
+            <div class="product-name">Fashion & Culture Fluency</div>
+            <div class="product-desc">Filling Pieces lookbooks, Rituals campaigns, streetwear, basketball, music. I speak to the audience because I am the audience.</div>
+            <div class="product-price">Lifestyle</div>
+        </div>
+    </div>
+
+    <div class="product-card reveal">
+        <div class="product-img img-half">
+            <div class="img-text">AI<br>Tools</div>
+        </div>
+        <div class="product-info">
+            <div class="product-name">AI-Assisted Workflows</div>
+            <div class="product-desc">Midjourney, Sora, Veo3, Runway. Producing real campaign assets with hybrid design workflows at GLS.</div>
+            <div class="product-price">Current Practice</div>
+        </div>
+    </div>
+
+    <div class="product-card reveal">
+        <div class="product-img img-gradient">
+            <div class="img-text">Team<br>Lead</div>
+        </div>
+        <div class="product-info">
+            <div class="product-name">Team Leadership</div>
+            <div class="product-desc">Led teams at HelloFresh and on the DHL account. Cross-functional collaboration with TA, Brand, Comms, and regional teams.</div>
+            <div class="product-price">3+ Years</div>
+        </div>
+    </div>
+</div>
+
+<!-- DHL EDITORIAL -->
+<section class="editorial" id="dhl">
+    <div class="editorial-visual">
+        <div class="ev-stat">20%</div>
+        <div class="ev-label">Of targeted leads delivered in month one</div>
+        <div class="ev-stat" style="margin-top: 24px;">26</div>
+        <div class="ev-label">Locations across NL & Belgium</div>
+        <div class="ev-stat" style="margin-top: 24px;">5</div>
+        <div class="ev-label">Channels activated</div>
+    </div>
+    <div class="editorial-text">
+        <div class="et-tag">Featured / DHL Supply Chain Campaign</div>
+        <h3>I've done this exact work.</h3>
+        <p>
+            <strong>Lead Designer at Bright8 agency.</strong> DHL Supply Chain needed team leaders and shift leaders across 26 locations. I led the creative for a year-long multi-channel recruitment campaign.<br><br>
+            Combined macro-level employer brand messaging with micro-level role-specific content. Localized for regions. Reframed supply chain careers as dynamic, tech-driven opportunities.<br><br>
+            <strong>LinkedIn, Instagram, TikTok, search, Indeed.</strong> Each channel got native content. Delivered 20% of all targeted leads in the first month.
+        </p>
+        <a href="https://bright8.nl/en/project/dhl-supply-chain/" target="_blank" class="case-link">Read the full case study at Bright8 &rarr;</a>
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+<div class="shop-header" id="experience">
+    <h2>Shop Experience</h2>
+    <div class="filter">6 items</div>
+</div>
+
+<div class="product-grid-2">
+    <div class="product-card reveal">
+        <div class="product-img img-black">
+            <div class="img-text">GLS Group</div>
+        </div>
+        <div class="product-info">
+            <div class="product-name">GLS Group / Designer</div>
+            <div class="product-desc">Group-level creative across 40 countries. Campaigns, templates, presentations, expo, UI/UX. Brand systems at global scale. AI workflow integration.</div>
+            <div class="product-price">Current</div>
+        </div>
+    </div>
+
+    <div class="product-card reveal">
+        <div class="product-img img-red">
+            <div class="img-text">DHL</div>
+        </div>
+        <div class="product-info">
+            <div class="product-name">DHL Supply Chain / Lead Designer (Agency)</div>
+            <div class="product-desc">Recruitment marketing campaign. Multi-channel: LinkedIn, Instagram, TikTok, Indeed. 26 locations. 20% of leads in month one.</div>
+            <div class="product-price">Bright8 Agency</div>
+        </div>
+    </div>
+
+    <div class="product-card reveal">
+        <div class="product-img img-stripe">
+            <div class="img-text">Rituals</div>
+        </div>
+        <div class="product-info">
+            <div class="product-name">Rituals Cosmetics / Lead Graphic Designer</div>
+            <div class="product-desc">Led Hammam campaign (highest sales in the product's history). Owned brand book and design guidelines. Multi-channel campaign design.</div>
+            <div class="product-price">Amsterdam</div>
+        </div>
+    </div>
+
+    <div class="product-card reveal">
+        <div class="product-img img-light">
+            <div class="img-text">HelloFresh</div>
+        </div>
+        <div class="product-info">
+            <div class="product-name">HelloFresh / Team Lead, Graphic Design</div>
+            <div class="product-desc">Led team of 3. Recipe cards, brand collaborations, multi-brand design across HelloFresh and Green Chef.</div>
+            <div class="product-price">Amsterdam</div>
+        </div>
+    </div>
+
+    <div class="product-card reveal">
+        <div class="product-img img-dots">
+            <div class="img-text">IKEA</div>
+        </div>
+        <div class="product-info">
+            <div class="product-name">IKEA / Art Direction, Photography</div>
+            <div class="product-desc">Sustainability campaign. Photography, art direction, and awareness design.</div>
+            <div class="product-price">Finland / Turkey</div>
+        </div>
+    </div>
+
+    <div class="product-card reveal">
+        <div class="product-img img-diag">
+            <div class="img-text">Agencies</div>
+        </div>
+        <div class="product-info">
+            <div class="product-name">Agency Foundation</div>
+            <div class="product-desc">Lönnberg, Cocomms, Pixmill, Planex, Valve. Print production, editorial, packaging, client-facing creative.</div>
+            <div class="product-price">Helsinki</div>
+        </div>
+    </div>
+</div>
+
+<!-- TOOLS -->
+<div class="tools-bar">
+    <h3>Toolkit</h3>
+    <div class="tools-row">
+        <span class="tool-tag hl">Figma</span>
+        <span class="tool-tag hl">Illustrator</span>
+        <span class="tool-tag hl">InDesign</span>
+        <span class="tool-tag hl">Photoshop</span>
+        <span class="tool-tag">After Effects</span>
+        <span class="tool-tag">Premiere Pro</span>
+        <span class="tool-tag">Midjourney</span>
+        <span class="tool-tag">Sora</span>
+        <span class="tool-tag">Veo3</span>
+        <span class="tool-tag">Runway</span>
+    </div>
+</div>
+
+<!-- CTA -->
+<section class="footer-cta" id="contact">
+    <h2>Add to bag.</h2>
+    <div class="sub">Talent Marketing Specialist / H&M Group, Liljeholmen, Stockholm</div>
+    <div class="cta-buttons">
+        <a href="mailto:jan.lonnqvist@windowslive.com" class="filled">Email Me</a>
+        <a href="tel:+31619584748">+31 619 584 748</a>
+    </div>
+</section>
+
+<div class="colophon">
+    Jan Lönnqvist / Helsinki &middot; Amsterdam &middot; San Francisco / 2026
+</div>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
